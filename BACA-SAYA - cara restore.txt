@@ -1,0 +1,25 @@
+BACKUP WEBSITE pandawaamerta.co.id
+Dibuat: 23 Oktober 2026, dengan plugin UpdraftPlus 1.26.13
+
+ISI FOLDER
+- ...-db.gz              Database (209 tabel: halaman, artikel, pengaturan, Elementor, CSS tambahan)
+- ...-plugins.zip        Semua plugin
+- ...-themes.zip         Semua tema (Astra, dll)
+- ...-uploads.zip        Gambar & media, bagian 1 dari 4
+- ...-uploads2.zip       bagian 2 dari 4
+- ...-uploads3.zip       bagian 3 dari 4
+- ...-uploads4.zip       bagian 4 dari 4
+- ...-mu-plugins.zip     Plugin wajib dari Hostinger
+- ...-others.zip         File lain di wp-content
+
+Catatan: file database/plugin/tema (kode 0748) dan file uploads (kode 0814) berasal
+dari dua proses backup di hari yang sama. Keduanya dibutuhkan untuk restore lengkap.
+
+CARA RESTORE (paling mudah)
+1. Pasang WordPress baru (atau pakai WordPress yang ada) di hosting.
+2. Install & aktifkan plugin "UpdraftPlus" dari menu Plugins > Add New.
+3. Buka Settings > UpdraftPlus Backups > "Upload backup files".
+4. Upload SEMUA file .zip dan .gz di folder ini.
+5. Klik "Restore" pada set backup yang muncul, centang semua komponen, lalu jalankan.
+
+Jangan ubah nama file — UpdraftPlus mengenali backup dari nama filenya.

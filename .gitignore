@@ -1,0 +1,17 @@
+# Backup UpdraftPlus (database berisi data sensitif; zip > 100 MB)
+backup_*
+*.gz
+*.zip
+*.sql
+
+# Gambar asli sebelum kompres (besar, tidak perlu di-versioning)
+gambar-asli-sebelum-kompres-*/
+
+# File sementara
+~$*
+Thumbs.db
+desktop.ini
+
+# Strategi bisnis internal (tidak untuk repo publik)
+rencana-keyword-seo-ai.md
+Jadwal-Artikel-*.xlsx
