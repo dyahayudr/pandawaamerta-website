@@ -1,60 +1,60 @@
-# Optimasi Website pandawaamerta.co.id
+# pandawaamerta.co.id Website Optimization
 
-Studi kasus perbaikan performa, SEO, dan konten untuk website perusahaan **PT Pandawa Amerta Packindo**, produsen kemasan plastik (plastik laundry, kemasan beras, inner briket, kemasan snack) di Sukoharjo, Jawa Tengah.
+A case study in performance, SEO, and content improvements for the company website of **PT Pandawa Amerta Packindo**, a plastic packaging manufacturer (laundry bags, rice packaging, charcoal briquette inner bags, snack packaging) based in Sukoharjo, Central Java, Indonesia.
 
 🔗 Website: https://pandawaamerta.co.id
 
-**Periode:** Oktober – Desember 2026
+**Period:** October – December 2026
 **Stack:** WordPress · Astra · Elementor · Yoast SEO · LiteSpeed Cache · QUIC.cloud · Cloudflare · Hostinger
 
 ---
 
-## Hasil utama
+## Key results
 
-| Metrik | Sebelum | Sesudah |
+| Metric | Before | After |
 |---|---|---|
-| Ukuran halaman utama | ±13 MB | ±2 MB |
-| LCP mobile (Lighthouse) | ±45 detik | ±6–8 detik |
-| LCP desktop | — | ±1,8 detik |
-| Skor PageSpeed mobile | ±21 | ±42 |
-| Judul & meta SEO | Banyak kosong / tanpa keyword | Semua halaman & artikel ≤60 / ≤160 karakter |
+| Homepage weight | ~13 MB | ~2 MB |
+| Mobile LCP (Lighthouse) | ~45 s | ~6–8 s |
+| Desktop LCP | — | ~1.8 s |
+| Mobile PageSpeed score | ~21 | ~42 |
+| SEO titles & meta descriptions | Many empty / no keywords | Every page and post within 60 / 160 characters |
 
-## Yang dikerjakan
+## What was done
 
-### 1. Performa
-- Mengompres ulang 34 gambar terberat langsung di tempatnya, lalu purge cache Cloudflare untuk URL tersebut.
-- Mengaktifkan lazy load yang ternyata dimatikan per halaman, dan konversi WebP lewat QUIC.cloud.
-- Mematikan LiteSpeed Guest Mode yang menyebabkan reload halaman (redirect ±44 detik).
-- Menambahkan Cache Rule di Cloudflare untuk HTML tamu (edge cache 2 jam, mengecualikan admin/login/user yang masuk).
-- Memperbaiki logo header yang tampil sebagai kotak abu-abu 294px akibat lazy load.
-- Menguji opsi *delay JS*, menemukan bahwa itu merusak carousel Elementor, lalu memilih konfigurasi aman.
+### 1. Performance
+- Recompressed the 34 heaviest images in place, then purged those URLs from the Cloudflare cache.
+- Re-enabled lazy loading that had been switched off at page level, and turned on WebP conversion via QUIC.cloud.
+- Disabled LiteSpeed Guest Mode, which was reloading the page (a ~44 s "redirect").
+- Added a Cloudflare Cache Rule for guest HTML (2-hour edge cache, excluding admin, login, and logged-in users).
+- Fixed the header logo rendering as a 294 px grey square caused by lazy loading.
+- Tested LiteSpeed's *delay JS* option, found it broke the Elementor carousels, and settled on a safe configuration instead.
 
-### 2. SEO teknis
-- Menyusun peta keyword per halaman (nasional + lokal Solo Raya).
-- Mengubah schema situs dari *Person* menjadi *Organization* lengkap dengan profil media sosial.
-- Mengisi focus keyphrase, SEO title, dan meta description seluruh halaman, artikel, kategori, dan tag.
-- Menambahkan alt text deskriptif pada 110 gambar produk.
-- Mengatur `llms.txt` dan tagline agar website lebih mudah dipahami AI (ChatGPT, Gemini, Perplexity).
-- Mendaftarkan sitemap ke Google Search Console dan Bing Webmaster Tools, serta mengaktifkan IndexNow.
-- Memindahkan domain lama pandawaamerta.com → pandawaamerta.co.id dengan redirect 301 per halaman + Change of Address di Search Console.
-- Membuat redirect untuk URL lama yang 404 dan menggabungkan artikel duplikat.
+### 2. Technical SEO
+- Built a keyword map per page (national keywords plus local Solo Raya terms).
+- Switched the site schema from *Person* to *Organization*, linked to the company's social profiles.
+- Set the focus keyphrase, SEO title, and meta description for every page, post, category, and tag.
+- Added descriptive alt text to 110 product images.
+- Configured `llms.txt` and the site tagline so AI assistants (ChatGPT, Gemini, Perplexity) understand the business better.
+- Submitted sitemaps to Google Search Console and Bing Webmaster Tools, and enabled IndexNow.
+- Migrated the old domain pandawaamerta.com → pandawaamerta.co.id with page-level 301 redirects and a Search Console Change of Address.
+- Redirected legacy 404 URLs and consolidated duplicate posts.
 
-### 3. Konten
-- Menulis halaman dan artikel baru yang menargetkan keyword spesifik (plastik hanger laundry, plastik tempe & tahu, plastik kapas, harga plastik laundry per kg, pabrik plastik Solo).
-- Menambahkan CTA penutup di 41 artikel produk.
-- Menulis ulang 33 artikel dari draft dan menjadwalkannya terbit bertahap satu per hari (Nov – Des 2026).
+### 3. Content
+- Wrote new pages and posts targeting specific keywords (laundry hanger bags, tempeh & tofu bags, cotton packaging bags, laundry bag price per kg, plastic factory in Solo).
+- Added a closing call-to-action to 41 product articles.
+- Rewrote 33 articles from drafts and scheduled them to publish one per day (Nov – Dec 2026).
 
-## Pelajaran
+## Lessons learned
 
-- **Cache berlapis perlu dipurge berlapis.** LiteSpeed tidak membersihkan cache Cloudflare. Setelah mengganti file atau konten, keduanya harus dipurge.
-- **Optimasi JS agresif tidak selalu aman.** *Delay JS* menaikkan skor, tetapi mematikan carousel. Fungsi tetap lebih penting daripada angka.
-- **Popup menyumbang CLS besar.** Penyelesaian tuntasnya adalah keputusan bisnis (kapan popup tampil), bukan sekadar teknis.
+- **Layered caches need layered purges.** LiteSpeed does not clear the Cloudflare cache, so after replacing files or editing content, both must be purged.
+- **Aggressive JS optimization is not always safe.** *Delay JS* raised the score but broke the carousels. Working features matter more than the number.
+- **Popups are a major source of CLS.** Fixing it properly is a business decision (when the popup should appear), not just a technical one.
 
-## Isi repo
+## Repository contents
 
-| File | Keterangan |
+| File | Description |
 |---|---|
-| `BACA-SAYA - cara restore.txt` | Panduan restore backup UpdraftPlus |
-| `cloudflare-purge-urls-20261029.txt` | Daftar URL gambar yang dikompres & dipurge |
+| `restore-guide.txt` | How to restore the site from an UpdraftPlus backup |
+| `cloudflare-purge-urls-20261029.txt` | List of recompressed image URLs that were purged from Cloudflare |
 
-File backup (database, plugin, tema, media) sengaja tidak disertakan di repo ini.
+Backup files (database, plugins, themes, media) are intentionally not included in this repository.

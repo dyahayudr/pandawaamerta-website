@@ -1,0 +1,25 @@
+WEBSITE BACKUP: pandawaamerta.co.id
+Created: 23 October 2026, with the UpdraftPlus plugin 1.26.13
+
+FOLDER CONTENTS
+- ...-db.gz              Database (209 tables: pages, posts, settings, Elementor, custom CSS)
+- ...-plugins.zip        All plugins
+- ...-themes.zip         All themes (Astra, etc.)
+- ...-uploads.zip        Images & media, part 1 of 4
+- ...-uploads2.zip       part 2 of 4
+- ...-uploads3.zip       part 3 of 4
+- ...-uploads4.zip       part 4 of 4
+- ...-mu-plugins.zip     Must-use plugins from Hostinger
+- ...-others.zip         Other files in wp-content
+
+Note: the database/plugin/theme files (code 0748) and the uploads files (code 0814)
+come from two backup runs on the same day. Both are needed for a full restore.
+
+HOW TO RESTORE (easiest way)
+1. Install a fresh WordPress (or use an existing one) on the hosting.
+2. Install and activate the "UpdraftPlus" plugin from Plugins > Add New.
+3. Open Settings > UpdraftPlus Backups > "Upload backup files".
+4. Upload ALL the .zip and .gz files from this folder.
+5. Click "Restore" on the backup set that appears, tick every component, and run it.
+
+Do not rename the files. UpdraftPlus recognizes backups by their file names.

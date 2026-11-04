@@ -1,17 +1,20 @@
-# Backup UpdraftPlus (database berisi data sensitif; zip > 100 MB)
+# UpdraftPlus backups (database holds sensitive data; zips exceed 100 MB)
 backup_*
 *.gz
 *.zip
 *.sql
 
-# Gambar asli sebelum kompres (besar, tidak perlu di-versioning)
+# Original images before compression (large, no need to version)
 gambar-asli-sebelum-kompres-*/
 
-# File sementara
+# Temporary files
 ~$*
 Thumbs.db
 desktop.ini
 
-# Strategi bisnis internal (tidak untuk repo publik)
+# Internal business strategy (not for the public repo)
 rencana-keyword-seo-ai.md
 Jadwal-Artikel-*.xlsx
+
+# Indonesian original of restore-guide.txt (kept locally)
+BACA-SAYA - cara restore.txt
