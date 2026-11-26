@@ -21,6 +21,7 @@ A case study in performance, SEO, and content improvements for the company websi
 | Ahrefs "Meta description too short" | 84 URLs | 0 |
 | Ahrefs "Open Graph URL not matching canonical" | 92 URLs | 0 |
 | Ahrefs AI Discoverability Score | 75 | 85 |
+| Ahrefs Site Audit Health Score | 87 (crawl during maintenance) | 100, 0 errors (re-crawl, 26 Nov) |
 
 ## What was done
 
@@ -56,10 +57,18 @@ A case study in performance, SEO, and content improvements for the company websi
   - Connected LiteSpeed to the Cloudflare API with a token scoped to this zone. A LiteSpeed *Purge All* now also purges Cloudflare, which made it safe to raise the Cloudflare edge cache from 2 hours to 1 day.
 - **Changed pages not submitted to IndexNow:** added an IndexNow key to the Ahrefs project, served the key file from the plugin above, and submitted 250 changed URLs. Cloudflare Crawler Hints keeps sending IndexNow pings automatically.
 
+### 5. Health check and audit follow-up (26 November 2026)
+- **Site health check:** all 179 sitemap URLs returned 200, with no PHP or JavaScript errors and no broken images. All 26 scheduled articles so far had published on time. WordPress Site Health reported "Good".
+- **Cleanup:** removed an inactive link-checker plugin, a leftover copy of the site plugin, two unused default themes, and two orphaned cron events left behind by an uninstalled slider plugin (one ran every minute). Turned off Yoast's `llms.txt` generator, which was conflicting with the one the host's plugin already serves.
+- **A crawl that hit maintenance:** the weekly Ahrefs crawl ran while plugins were being changed. Each plugin change fires a full LiteSpeed + Cloudflare purge, so every request became a cache miss on the shared host. The result was 26 pages and 21 CSS/JS files returning Cloudflare 520, and the Health Score dropping to 87. All of them returned 200 when rechecked. After warming the cache for every sitemap URL, a fresh crawl scored **100 with 0 errors**.
+- **Page has links to redirect (280):** 275 came from the "By *author*" byline on every post. It linked to the author archive, which Yoast redirects to the homepage, and the author slug was derived from an email address. Version 1.2.0 of [`pap-seo-fixes`](plugins/pap-seo-fixes/pap-seo-fixes.php) points author links to the About page through the `author_link` filter. The byline stays, and the redirect and the slug are gone from the HTML.
+- **Title too long (24):** all came from the scheduled article series, whose post titles plus " | Pandawa Amerta" ran to 76–84 characters. Set a Yoast SEO title of 60 characters or less, with the keyword first, for all 33 articles in the series, including the 7 not yet published. The visible post titles did not change.
+
 ## Lessons learned
 
 - **Layered caches need layered purges.** On its own, LiteSpeed does not clear the Cloudflare cache. It also deletes its combined CSS/JS files on *Purge All*, and that can fire automatically when a category or tag is saved. Cloudflare then kept serving HTML that pointed to deleted CSS/JS files, which broke the styling. Connecting LiteSpeed to the Cloudflare API, so both purge together, fixed this for good. A longer edge TTL is only safe after that link is in place.
 - **Hosting capacity sets the floor.** Caching hides it most of the time, but every cache miss still costs a full render on a shared server.
+- **Keep maintenance away from crawl windows, and warm the cache after a purge.** A full purge in the middle of a crawl turns a healthy site into dozens of 5xx errors on a shared host. Requesting every sitemap URL once after a purge refills the cache before bots arrive.
 - **Ahrefs verifies the IndexNow key file when you generate the key.** Host the file first, then click Recheck and Save. Otherwise the key is never stored.
 - **Aggressive JS optimization is not always safe.** *Delay JS* raised the score but broke the carousels. Working features matter more than the number.
 - **Popups are a major source of CLS.** Fixing it properly is a business decision (when the popup should appear), not just a technical one.
@@ -70,6 +79,6 @@ A case study in performance, SEO, and content improvements for the company websi
 |---|---|
 | `restore-guide.txt` | How to restore the site from an UpdraftPlus backup |
 | `cloudflare-purge-urls-20261029.txt` | List of recompressed image URLs that were purged from Cloudflare |
-| `plugins/pap-seo-fixes/` | Source of the small site plugin: `og:url` = canonical, plus the IndexNow key file (public by design) |
+| `plugins/pap-seo-fixes/` | Source of the small site plugin: `og:url` = canonical, author links → About page, plus the IndexNow key file (public by design) |
 
 Backup files (database, plugins, themes, media) are intentionally not included in this repository.
