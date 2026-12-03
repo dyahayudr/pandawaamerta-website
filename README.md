@@ -22,6 +22,7 @@ A case study in performance, SEO, and content improvements for the company websi
 | Ahrefs "Open Graph URL not matching canonical" | 92 URLs | 0 |
 | Ahrefs AI Discoverability Score | 75 | 85 |
 | Ahrefs Site Audit Health Score | 87 (crawl during maintenance) | 100, 0 errors (re-crawl, 26 Nov) |
+| Email authentication | SPF + DKIM, no DMARC | SPF + DKIM + DMARC with aggregate reports |
 
 ## What was done
 
@@ -64,11 +65,18 @@ A case study in performance, SEO, and content improvements for the company websi
 - **Page has links to redirect (280):** 275 came from the "By *author*" byline on every post. It linked to the author archive, which Yoast redirects to the homepage, and the author slug was derived from an email address. Version 1.2.0 of [`pap-seo-fixes`](plugins/pap-seo-fixes/pap-seo-fixes.php) points author links to the About page through the `author_link` filter. The byline stays, and the redirect and the slug are gone from the HTML.
 - **Title too long (24):** all came from the scheduled article series, whose post titles plus " | Pandawa Amerta" ran to 76–84 characters. Set a Yoast SEO title of 60 characters or less, with the keyword first, for all 33 articles in the series, including the 7 not yet published. The visible post titles did not change.
 
+### 6. Email authentication: DMARC (3 December 2026)
+- **Starting point:** the domain receives mail through Cloudflare Email Routing (`admin@` is forwarded to a team inbox). SPF (`include:_spf.mx.cloudflare.net ~all`) and a Cloudflare DKIM key were already in place, but there was no DMARC record. Without one, anyone can send mail that claims to come from `@pandawaamerta.co.id`, and receivers have no policy to check it against. That matters here, because the site already warns visitors about scammers using the company's name.
+- **Change:** enabled Cloudflare DMARC Management, which published `v=DMARC1; p=none; rua=mailto:…@dmarc-reports.cloudflare.net`. Confirmed on public resolvers (1.1.1.1 and 8.8.8.8).
+- **Why `p=none` first:** monitoring mode rejects nothing. Gmail, Outlook and Yahoo send daily aggregate reports, which Cloudflare turns into a list of every service sending mail as the domain.
+- **Next step:** after 2–4 weeks of reports, move to `p=quarantine` and then `p=reject`. Before that, any legitimate sender that is not covered by SPF or DKIM must be added, for example WordPress form notifications sent from the web host, or a mailbox that replies as `admin@`. Otherwise those messages would start landing in spam.
+
 ## Lessons learned
 
 - **Layered caches need layered purges.** On its own, LiteSpeed does not clear the Cloudflare cache. It also deletes its combined CSS/JS files on *Purge All*, and that can fire automatically when a category or tag is saved. Cloudflare then kept serving HTML that pointed to deleted CSS/JS files, which broke the styling. Connecting LiteSpeed to the Cloudflare API, so both purge together, fixed this for good. A longer edge TTL is only safe after that link is in place.
 - **Hosting capacity sets the floor.** Caching hides it most of the time, but every cache miss still costs a full render on a shared server.
 - **Keep maintenance away from crawl windows, and warm the cache after a purge.** A full purge in the middle of a crawl turns a healthy site into dozens of 5xx errors on a shared host. Requesting every sitemap URL once after a purge refills the cache before bots arrive.
+- **Publish DMARC in monitoring mode before enforcing it.** The reports show who really sends mail as the domain, so tightening the policy does not silently break legitimate mail.
 - **Ahrefs verifies the IndexNow key file when you generate the key.** Host the file first, then click Recheck and Save. Otherwise the key is never stored.
 - **Aggressive JS optimization is not always safe.** *Delay JS* raised the score but broke the carousels. Working features matter more than the number.
 - **Popups are a major source of CLS.** Fixing it properly is a business decision (when the popup should appear), not just a technical one.
